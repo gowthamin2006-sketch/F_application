@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "question": "What does HTML stand for?",
+    "answer": "HyperText Markup Language"
+  },
+  {
+    "question": "What does CSS stand for?",
+    "answer": "Cascading Style Sheets"
+  },
+  {
+    "question": "What command checks the current Git branch?",
+    "answer": "git branch"
+  }
+]

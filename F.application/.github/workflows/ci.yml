@@ -1,0 +1,24 @@
+name: Flashcard App Quality Gate
+
+on:
+  push:
+    branches: [ master, "feature/**" ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate cards.json format
+        run: python3 -m json.tool F.application/cards.json > /dev/null
+
+      - name: Verify required project files
+        run: |
+          test -f F.application/index.html
+          test -f F.application/style.css
+          test -f F.application/app.js
+          test -f F.application/README.md

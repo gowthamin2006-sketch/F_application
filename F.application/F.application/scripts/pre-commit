@@ -1,0 +1,16 @@
+#!/bin/sh
+if git diff --cached | grep -E "TODO|FIXME" > /dev/null; then
+  echo "Commit blocked: Remove TODO or FIXME comments before committing."
+  exit 1
+fi
+
+if git diff --cached --name-only | grep "cards.json" > /dev/null; then
+  python3 -m json.tool F.application/cards.json > /dev/null 2>&1
+  if [ $? -ne 0 ]; then
+    echo "Commit blocked: Invalid JSON syntax in cards.json."
+    exit 1
+  fi
+fi
+
+echo "Pre-commit check passed!"
+exit 0
