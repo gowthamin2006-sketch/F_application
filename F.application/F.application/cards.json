@@ -8,7 +8,7 @@
     "answer": "Cascading Style Sheets"
   },
   {
-    "question": "What command creates and switches to a new Git branch?",
-    "answer": "git checkout -b <branch-name>"
+    "question": "What command checks the current Git branch?",
+    "answer": "git branch"
   }
 ]
