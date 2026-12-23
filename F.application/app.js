@@ -35,3 +35,4 @@ fetch("cards.json")
     cards = data;
     renderCard();
   });
+.catch(() => { cardText.textContent = "Failed to load cards."; });
